@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kentin Madec — Book · Créateur de contenu</title>
+<meta name="description" content="Book de Kentin Madec, étudiant en BUT MMI et créateur de contenu. Recherche un stage (avril–mai 2027) puis une alternance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EEE3; --ink:#121110; --muted:#6E685D; --line:#121110;
+  --accent:#FFD23F; --accent-ink:#121110;
+  --display:'Anton', Impact, sans-serif;
+  --serif:'Instrument Serif', Georgia, serif;
+  --sans:'Inter Tight', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--accent)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px;font-weight:500}
+.bar nav{display:flex;gap:22px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2BB24C;margin-right:8px;box-shadow:0 0 0 0 rgba(43,178,76,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(43,178,76,0)}100%{box-shadow:0 0 0 0 rgba(43,178,76,0)}}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,64px)}
+.kicker{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:14px}
+.name{font-family:var(--display);font-size:clamp(84px,17.5vw,260px);line-height:.86;letter-spacing:-.01em;text-transform:uppercase;margin:18px 0 0}
+.name span{display:block}
+.name .l2{display:flex;align-items:flex-end;gap:.15em}
+.name em{font-family:var(--serif);font-style:italic;text-transform:none;font-size:.36em;line-height:1;padding-bottom:.12em;letter-spacing:0;color:var(--muted)}
+.hero-foot{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;border-top:1.5px solid var(--line);margin-top:24px;padding:24px 0 40px}
+.hero-foot p.lead{font-family:var(--serif);font-size:clamp(26px,3vw,40px);line-height:1.12}
+.hero-foot p.lead mark{background:var(--accent);padding:0 .15em}
+.dispo{align-self:end;border:1.5px solid var(--line);padding:18px 20px;background:#fff}
+.dispo b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.dispo ul{list-style:none}
+.dispo li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed #bbb;font-weight:500}
+.dispo li:first-of-type{border-top:0}
+.dispo li span:last-child{font-family:var(--serif);font-style:italic;font-size:20px;font-weight:400}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;border-block:1.5px solid var(--line)}
+.marquee div{display:inline-block;padding:14px 0;font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.02em;animation:scroll 28s linear infinite}
+.marquee i{font-style:normal;color:var(--accent);margin:0 22px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(56px,8vw,110px) 0;scroll-margin-top:56px}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;border-bottom:1.5px solid var(--line);padding-bottom:16px;margin-bottom:40px}
+.sec-head .n{font-family:var(--serif);font-style:italic;font-size:28px}
+.sec-head h2{font-family:var(--display);font-size:clamp(44px,7vw,96px);line-height:.9;text-transform:uppercase;font-weight:400}
+
+/* about */
+.about{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px}
+.about p{font-size:19px}
+.about p.big{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.18}
+.photo{grid-column:2;aspect-ratio:4/5;max-width:360px;border:1.5px solid var(--line);background:repeating-linear-gradient(-45deg,#e6e0d2 0 10px,#ece7da 10px 20px);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* projects */
+.proj{list-style:none;border-top:1.5px solid var(--line)}
+.proj li{border-bottom:1.5px solid var(--line)}
+.proj a.row{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:28px 0;text-decoration:none;position:relative;transition:padding .35s ease,background .35s ease}
+.proj a.row:hover,.proj a.row:focus-visible{background:var(--accent);padding-left:18px;padding-right:18px;outline:none}
+.proj .idx{font-family:var(--serif);font-style:italic;font-size:26px}
+.proj h3{font-family:var(--display);font-size:clamp(38px,5.4vw,78px);line-height:.95;text-transform:uppercase;font-weight:400}
+.proj .tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:340px}
+.tag{border:1.5px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:500;background:var(--paper)}
+.detail{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px;padding:0 0 36px}
+.detail .vis{grid-column:2;border:1.5px solid var(--line);aspect-ratio:16/10;background:#fff;display:grid;place-items:center;overflow:hidden}
+.detail .vis img{width:80%;height:auto}
+.detail .txt p{margin-bottom:12px}
+.detail .txt h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:18px 0 6px}
+.detail .txt ul{padding-left:18px}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#eee9dc 0 10px,#f6f2e8 10px 20px);color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:16px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;height:100%;padding:14px;background:#fff}
+.reel{aspect-ratio:9/16;border:1.5px solid var(--line);background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;position:relative}
+.reel::before{content:"▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:13px}
+.reel b{font-family:var(--display);font-weight:400;font-size:16px;text-transform:uppercase;line-height:1}
+.posters{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--ink);padding:20px}
+.poster{width:28%;aspect-ratio:3/4;background:var(--paper);border:1.5px solid var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:10px;font-family:var(--display);text-transform:uppercase;font-size:clamp(14px,1.6vw,22px);line-height:.95}
+.poster:nth-child(2){background:var(--accent);transform:translateY(-10px) rotate(-2deg)}
+.poster small{font-family:var(--sans);font-size:10px;letter-spacing:.08em}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--line);border-left:1.5px solid var(--line)}
+.skill-col{border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:24px}
+.skill-col h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin-bottom:14px}
+.skill-col ul{list-style:none}
+.skill-col li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #cfc8b8;font-weight:500}
+.lvl{display:flex;gap:4px}
+.lvl i{width:16px;height:8px;border:1.5px solid var(--line)}
+.lvl i.on{background:var(--ink)}
+.skill-col.hl{background:var(--accent)}
+.legend{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* parcours */
+.timeline{list-style:none;border-top:1.5px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px;padding:22px 0;border-bottom:1px solid #cfc8b8;align-items:baseline}
+.timeline .y{font-family:var(--display);font-size:24px}
+.timeline h3{font-size:21px;font-weight:600}
+.timeline p{color:var(--muted)}
+.timeline li.now .y{background:var(--accent);padding:0 8px;justify-self:start}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper)}
+.contact .sec-head{border-color:var(--paper)}
+.mail{font-family:var(--display);font-size:clamp(34px,6.6vw,104px);text-transform:uppercase;line-height:.95;text-decoration:none;display:inline-block;border-bottom:4px solid var(--accent);word-break:break-all}
+.mail:hover{color:var(--accent)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--paper);border-radius:99px;padding:12px 22px;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+footer{background:var(--ink);color:#8d877a;font-size:13px;padding:24px 0;border-top:1px solid #333}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .bar nav{display:none}
+  .hero-foot,.about,.detail,.timeline li{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:4px}
+  .photo,.detail .vis{grid-column:auto}
+  .proj a.row{grid-template-columns:1fr}
+  .proj .tags{justify-content:flex-start}
+  .skills{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" style="text-decoration:none;font-weight:600">K—M / Book 2026–27</a>
+    <nav aria-label="Sections">
+      <a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+    </nav>
+    <span><span class="dot" aria-hidden="true"></span>Disponible avril 2027</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="kicker"><span>Book — édition 2026/27</span><span>BUT MMI · IUT Paul Sabatier · Castres</span><span>Création de contenu</span></div>
+    <h1 class="name"><span>Kentin</span><span class="l2">Madec <em>créateur de contenu</em></span></h1>
+    <div class="hero-foot">
+      <p class="lead">Je filme, je monte et je raconte. Étudiant en 2<sup>e</sup> année de BUT MMI, je cherche une entreprise où <mark>créer du contenu qui se regarde jusqu'au bout</mark>.</p>
+      <div class="dispo">
+        <b>Je recherche</b>
+        <ul>
+          <li><span>Stage de 2<sup>e</sup> année</span><span>avril → mai 2027</span></li>
+          <li><span>Alternance (3<sup>e</sup> année)</span><span>dès sept. 2027</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div>
+    Premiere Pro <i>✦</i> Photoshop <i>✦</i> Montage vertical <i>✦</i> Réseaux sociaux <i>✦</i> Tournage <i>✦</i> Charte graphique <i>✦</i> After Effects <i>✦</i> InDesign <i>✦</i>
+    Premiere Pro <i>✦</i> Photoshop <i>✦</i> Montage vertical <i>✦</i> Réseaux sociaux <i>✦</i> Tournage <i>✦</i> Charte graphique <i>✦</i> After Effects <i>✦</i> InDesign <i>✦</i>
+  </div></div>
+
+  <section id="apropos">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="n">01</span><h2>À propos</h2></div>
+      <div class="about rv">
+        <span></span>
+        <p class="big">Avant MMI, j'ai touché à l'informatique (BTS SIO) puis à la comptabilité (DCG). C'est là que j'ai compris ce qui me plaisait vraiment&nbsp;: <em>créer</em>.</p>
+        <div>
+          <p>Aujourd'hui, je produis des vidéos courtes de A à Z — idée, tournage, montage sous Premiere Pro, habillage sous Photoshop. Mon passage par la gestion m'a laissé un vrai réflexe d'organisation&nbsp;: des objectifs chaque jour, des délais tenus.</p>
+          <p style="margin-top:14px">Je progresse en ce moment sur After Effects et InDesign pour ajouter le motion design et la mise en page à mes outils.</p>
+        </div>
+        <div class="photo">Ta photo ici<br>(portrait 4:5)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="n">02</span><h2>Projets</h2></div>
+      <ul class="proj">
+        <li class="rv">
+          <a class="row" href="#p1" aria-controls="p1"><span class="idx">(01)</span><h3>Série TikTok</h3><span class="tags"><span class="tag">Tournage</span><span class="tag">Premiere Pro</span><span class="tag">9:16</span></span></a>
+          <div class="detail" id="p1">
+            <div class="vis"><div class="reels">
+              <div class="reel"><b>80 minutes</b>Épisode 03</div>
+              <div class="reel"><b>Deux défaites</b>Épisode 05</div>
+              <div class="reel"><b>Favoris</b>Épisode 07</div>
+            </div></div>
+            <div class="txt">
+              <p>Une série de vidéos courtes au format vertical, tournées avec Luka puis montées par moi pour TikTok.</p>
+              <h4>Mon rôle</h4>
+              <ul><li>Écriture des sujets et des accroches</li><li>Tournage et prise de son</li><li>Montage, rythme, sous-titres et export sous Premiere Pro</li></ul>
+              <h4>Outils</h4><p>Premiere Pro · Photoshop (miniatures)</p>
+            </div>
+          </div>
+        </li>
+        <li class="rv">
+          <a class="row" href="#p2" aria-controls="p2"><span class="idx">(02)</span><h3>Agence Web@You</h3><span class="tags"><span class="tag">Identité visuelle</span><span class="tag">Gestion de projet</span><span class="tag">HTML/CSS</span></span></a>
+          <div class="detail" id="p2">
+            <div class="vis"><img src="../assets/logo-webatyou.png" alt="Logo de l'agence Web@You"></div>
+            <div class="txt">
+              <p>Projet de groupe en BUT MMI&nbsp;: imaginer une agence web de A à Z, à trois. J'étais le chef de projet.</p>
+              <h4>Mon rôle</h4>
+              <ul><li>Coordination de l'équipe et répartition des tâches</li><li>Création de la charte graphique, du logo et du slogan «&nbsp;The web with you, for you&nbsp;»</li><li>Intégration d'un site multi-pages (accueil, services, projets, contact)</li></ul>
+              <h4>Outils</h4><p>Photoshop · Canva · HTML/CSS</p>
+            </div>
+          </div>
+        </li>
+        <li class="rv">
+          <a class="row" href="#p3" aria-controls="p3"><span class="idx">(03)</span><h3>Stage AnthoWeb</h3><span class="tags"><span class="tag">Affiches</span><span class="tag">Photoshop</span><span class="tag">Février 2026</span></span></a>
+          <div class="detail" id="p3">
+            <div class="vis"><div class="posters" aria-hidden="true">
+              <div class="poster">Affi<br>che<small>Photoshop</small></div>
+              <div class="poster">Print<br>&amp;<br>Web<small>Canva</small></div>
+              <div class="poster">Stage<br>2026<small>AnthoWeb</small></div>
+            </div></div>
+            <div class="txt">
+              <p>Quatre semaines dans une entreprise de développement web, entre création graphique et découverte du développement.</p>
+              <h4>Ce que j'ai fait</h4>
+              <ul><li>Création d'affiches sous Photoshop et Canva</li><li>Participation au développement de sites (découverte de PHP et React)</li><li>Travail au rythme d'une vraie équipe, avec des retours clients</li></ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="competences" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="n">03</span><h2>Compétences</h2></div>
+      <div class="skills rv">
+        <div class="skill-col hl">
+          <h3>Ce que je maîtrise</h3>
+          <ul>
+            <li>Premiere Pro<span class="lvl" aria-label="Maîtrisé"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+            <li>Photoshop<span class="lvl" aria-label="Maîtrisé"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+            <li>Création de contenu<span class="lvl" aria-label="Maîtrisé"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+            <li>Canva<span class="lvl" aria-label="Maîtrisé"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Ce que j'apprends</h3>
+          <ul>
+            <li>After Effects<span class="lvl" aria-label="Débutant"><i class="on"></i><i></i><i></i></span></li>
+            <li>InDesign<span class="lvl" aria-label="Débutant"><i class="on"></i><i></i><i></i></span></li>
+            <li>HTML / CSS / JS<span class="lvl" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i></i></span></li>
+            <li>Pack Office<span class="lvl" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i></i></span></li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Comment je travaille</h3>
+          <ul>
+            <li>Organisé, objectifs quotidiens</li>
+            <li>À l'aise en équipe</li>
+            <li>Gestion de projet</li>
+            <li>Anglais B1/B2</li>
+          </ul>
+        </div>
+      </div>
+      <p class="legend">■■■ maîtrisé · ■■□ intermédiaire · ■□□ débutant</p>
+    </div>
+  </section>
+
+  <section id="parcours" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="n">04</span><h2>Parcours</h2></div>
+      <ol class="timeline" reversed>
+        <li class="rv now"><span class="y">2025 →</span><h3>BUT Métiers du Multimédia et de l'Internet</h3><p>IUT Paul Sabatier, Castres · 2<sup>e</sup> année en cours</p></li>
+        <li class="rv"><span class="y">2026</span><h3>Stage — AnthoWeb</h3><p>Février 2026 · affiches et découverte du développement web</p></li>
+        <li class="rv"><span class="y">2025</span><h3>Stage en comptabilité — @COM</h3><p>Juin 2025 · 1 mois · gestion de vrais dossiers clients</p></li>
+        <li class="rv"><span class="y">2024–25</span><h3>DCG — 1<sup>re</sup> année</h3><p>Lycée Jean-Baptiste de Baudre, Agen</p></li>
+        <li class="rv"><span class="y">2024</span><h3>Employé — Intermarché</h3><p>Été 2024 · rayon fruits et légumes, conseil client</p></li>
+        <li class="rv"><span class="y">2023–24</span><h3>BTS SIO — un semestre</h3><p>Services informatiques aux organisations</p></li>
+        <li class="rv"><span class="y">2023</span><h3>Bac STMG — Gestion &amp; Finance</h3><p>Lycée George Sand, Nérac</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="n">05</span><h2>On travaille ensemble&nbsp;?</h2></div>
+      <a class="mail rv" href="mailto:kentinmadec.47600@gmail.com">kentinmadec.47600@gmail.com</a>
+      <div class="links rv">
+        <a class="btn primary" href="../assets/CV-Kentin-Madec.pdf" download>Télécharger mon CV ↓</a>
+        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Kentin Madec</span><span>Direction artistique 01 — Éditorial · <a href="../">voir les autres DA</a></span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
